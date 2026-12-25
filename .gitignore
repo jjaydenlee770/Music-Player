@@ -1,0 +1,15 @@
+# Python's temporary files
+__pycache__/
+
+# songs stay on my PC
+*.flac
+*.mp3
+*.wav
+*.ogg
+*.aiff
+*.m4a
+
+# old practice files
+test.py
+audio_connect.py
+main.py

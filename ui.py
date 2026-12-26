@@ -1,9 +1,10 @@
 from PySide6.QtWidgets import QApplication, QPushButton, QWidget, QVBoxLayout, QSlider, QLabel, QHBoxLayout
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 import audio_player
 from pathlib import Path
 from PySide6.QtGui import QPixmap
 import mutagen
+
 
 
 
@@ -39,6 +40,20 @@ def next_clicked():
       song_label.setText(audio_name())
       cover_label.setPixmap(album_cover())
 
+def time_stamp(sec):
+      minutes = int(sec // 60)
+      left_over = int(sec % 60)
+      return f"{minutes}:{left_over:02d}"
+
+def update_time_stamp():
+      if audio_player.stream == None:
+            return
+      current = audio_player.position / audio_player.fs #sample rate into sec for the time played rn
+      total = len(audio_player.data) / audio_player.fs # sample rate into sec for the whole song
+      time_label.setText(time_stamp(current) + " / " + time_stamp(total))
+
+
+
 #add file part
 def drag(event):
        if event.mimeData().hasUrls():
@@ -68,6 +83,14 @@ layout.addLayout(top_row)
 
 
 #pause and unpause
+
+time_label = QLabel("0:00 / 0:00")
+layout.addWidget(time_label)
+
+timer = QTimer()
+timer.timeout.connect(update_time_stamp)
+timer.start(500)
+
 button = QPushButton("Pause")
 button.clicked.connect(paused)
 layout.addWidget(button)

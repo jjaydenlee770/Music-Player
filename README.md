@@ -17,3 +17,7 @@ A drag-and-drop music player made with Python.
 - `ui.py`: the window, buttons and layout
 - `style.qss`: colours and fonts
 - `audio_player.py`: plays the music
+
+
+
+<img width="576" height="345" alt="{5E00500E-53C7-4B16-81A0-BD7F323BA3E8}" src="https://github.com/user-attachments/assets/0af87ce8-cdb4-44e1-a1f9-9da50231169d" />

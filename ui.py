@@ -51,6 +51,8 @@ def update_time_stamp():
       current = audio_player.position / audio_player.fs #sample rate into sec for the time played rn
       total = len(audio_player.data) / audio_player.fs # sample rate into sec for the whole song
       time_label.setText(time_stamp(current) + " / " + time_stamp(total))
+      if current >= total:
+            next_clicked()
 
 
 

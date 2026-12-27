@@ -6,7 +6,7 @@ A drag-and-drop music player made with Python.
 - Drag songs into the window to add them
 - Play, pause, next and volume
 - Shows the song name, and the album cover for FLAC files
-- Plays FLAC, MP3 and WAV
+- Plays FLAC, MP3, OPUS, AIFF, AIF and WAV
 
 ## How to run it
 1. Install Python 3

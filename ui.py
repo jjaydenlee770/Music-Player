@@ -6,7 +6,7 @@ from PySide6.QtGui import QPixmap, QIcon
 import mutagen
 
 
-audio_check_file = [".mp3", ".flac", ".wav"]
+audio_check_file = [".mp3", ".flac", ".wav", ".ogg", ".opus", "aiff", ".aif"]
 
 
 def paused():

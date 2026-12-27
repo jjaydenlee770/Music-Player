@@ -22,7 +22,8 @@ A drag-and-drop music player made with Python.
 
 ## Example on Windows OS
 
-<img width="503" height="335" alt="{BB6C79C8-6D83-4577-91C8-B77505390194}" src="https://github.com/user-attachments/assets/b94182f2-a60c-4757-b868-b02a6a23b500" />
+<img width="507" height="333" alt="{8997B87B-03F1-4254-98FE-BA77F030834E}" src="https://github.com/user-attachments/assets/94c02141-70c4-475f-bd0a-0eae6619ac69" />
+
 
 ## Example on Apple OS
 

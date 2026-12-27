@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QApplication, QPushButton, QWidget, QVBoxLayout, QSlider, QLabel, QHBoxLayout, QListWidget
+from PySide6.QtWidgets import QApplication, QPushButton, QWidget, QVBoxLayout, QSlider, QLabel, QHBoxLayout, QListWidget, QDial
 from PySide6.QtCore import Qt, QTimer
 import audio_player
 from pathlib import Path
@@ -6,7 +6,7 @@ from PySide6.QtGui import QPixmap, QIcon
 import mutagen
 
 
-audio_check_file = [".mp3", ".flac", ".wav", ".ogg", ".opus", "aiff", ".aif"]
+audio_check_file = [".mp3", ".flac", ".wav", ".ogg", ".opus", ".aiff", ".aif"]
 
 
 def paused():
@@ -60,6 +60,10 @@ def update_time_stamp():
       current = audio_player.position / audio_player.fs #sample rate into sec for the time played rn
       total = len(audio_player.data) / audio_player.fs # sample rate into sec for the whole song
       time_label.setText(time_stamp(current) + " / " + time_stamp(total))
+     
+      #the bar
+      progress_bar.setRange(0, int(total))
+      progress_bar.setValue(int(current))
       if current >= total:
             next_clicked()
 
@@ -114,6 +118,9 @@ layout.addLayout(top_row)
 time_label = QLabel("0:00 / 0:00")
 layout.addWidget(time_label)
 
+progress_bar = QSlider(Qt.Orientation.Horizontal)
+layout.addWidget(progress_bar)
+
 timer = QTimer()
 timer.timeout.connect(update_time_stamp)
 timer.start(500)
@@ -129,6 +136,8 @@ next_button.clicked.connect(next_clicked)
 layout.addWidget(next_button)
 
 #volume
+volume_label = QLabel("Volume")
+layout.addWidget(volume_label)
 volume_slide = QSlider(Qt.Orientation.Horizontal)
 volume_slide.setRange(0,100)
 volume_slide.setValue(50)

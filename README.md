@@ -2,7 +2,7 @@
 
 A drag-and-drop music player made with Python.
 
-* [![Next][Python.js]][Python-url]
+
 
 ## Features
 - Drag songs into the window to add them

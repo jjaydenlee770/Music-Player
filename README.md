@@ -12,8 +12,12 @@ A drag-and-drop music player made with Python.
 
 ## How to run it
 1. Install Python 3
-2. Install the libraries: `py -m pip install -r requirements.txt`  (PySide6, sounddevice, soundfile, mutagen)
-3. Start the app: `py ui.py`
+2. Install the libraries:
+   ```bash 
+   py -m pip install -r requirements.txt 
+   ```
+   (PySide6, sounddevice, soundfile, mutagen)
+4. Start the app: `py ui.py`
 
 ## Files
 - `ui.py`: the window, buttons and layout

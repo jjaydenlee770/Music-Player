@@ -1,12 +1,12 @@
-from PySide6.QtWidgets import QApplication, QPushButton, QWidget, QVBoxLayout, QSlider, QLabel, QHBoxLayout
+from PySide6.QtWidgets import QApplication, QPushButton, QWidget, QVBoxLayout, QSlider, QLabel, QHBoxLayout, QListWidget
 from PySide6.QtCore import Qt, QTimer
 import audio_player
 from pathlib import Path
-from PySide6.QtGui import QPixmap
+from PySide6.QtGui import QPixmap, QIcon
 import mutagen
 
 
-
+audio_check_file = [".mp3", ".flac", ".wav"]
 
 
 def paused():
@@ -39,6 +39,15 @@ def next_clicked():
       audio_player.next_song()
       song_label.setText(audio_name())
       cover_label.setPixmap(album_cover())
+      window.setWindowTitle(audio_name())
+      song_panel.setCurrentRow(audio_player.selected_song)
+
+def song_clicked(item): #for panel
+      row = song_panel.row(item)
+      audio_player.selected_song = row - 1
+      next_clicked()
+
+
 
 def time_stamp(sec):
       minutes = int(sec // 60)
@@ -62,17 +71,30 @@ def drag(event):
                     event.acceptProposedAction()
 
 def check(event):
+      
       for url in event.mimeData().urls():
             path = url.toLocalFile()
-            audio_player.add_song(path)
-            print("success")
+            audio_check = Path(path).suffix.lower()
+            if audio_check in audio_check_file:
+                  audio_player.add_song(path)
+                  song_panel.addItem(Path(path).stem)
+                  print("success")
       if audio_player.selected_song == -1:
             next_clicked()
 
 app = QApplication([])
+
 app.setStyleSheet((Path(__file__).parent / "style.qss").read_text())
 window = QWidget()
-layout = QVBoxLayout(window)
+window.setWindowTitle("Music Player")
+
+#window layout
+main_row = QHBoxLayout(window)
+song_panel = QListWidget()  #song list
+main_row.addWidget(song_panel) #add song list to mainwidget
+song_panel.itemClicked.connect(song_clicked)
+layout = QVBoxLayout()
+main_row.addLayout(layout) #add the layout to the main widget
 
 top_row = QHBoxLayout()
 cover_label = QLabel()
@@ -84,6 +106,9 @@ top_row.addWidget(song_label)
 layout.addLayout(top_row)
 
 
+
+
+# TRY NOT TO TOUCH THIS PART. ITS KINDA THE UI SO I WOULDNT RECOMMEND TOUCHING THIS thing
 #pause and unpause
 
 time_label = QLabel("0:00 / 0:00")
@@ -109,6 +134,8 @@ volume_slide.setRange(0,100)
 volume_slide.setValue(50)
 volume_slide.valueChanged.connect(audio_player.set_volume)
 layout.addWidget(volume_slide)
+
+
 
 window.setAcceptDrops(True)
 window.dragEnterEvent = drag

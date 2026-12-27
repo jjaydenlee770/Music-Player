@@ -13,8 +13,7 @@ A drag-and-drop music player made with Python.
 ## How to run it
 1. Install Python 3
 
-
-https://www.python.org/downloads/
+   https://www.python.org/downloads/
    
 3. Install the libraries:
    ```bash 

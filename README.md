@@ -12,7 +12,11 @@ A drag-and-drop music player made with Python.
 
 ## How to run it
 1. Install Python 3
-2. Install the libraries:
+
+
+https://www.python.org/downloads/
+   
+3. Install the libraries:
    ```bash 
    py -m pip install PySide6 
    py -m pip install sounddevice

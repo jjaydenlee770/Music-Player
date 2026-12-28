@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QApplication, QPushButton, QWidget, QVBoxLayout, QSlider, QLabel, QHBoxLayout, QListWidget, QDial
+from PySide6.QtWidgets import QApplication, QPushButton, QWidget, QVBoxLayout, QSlider, QLabel, QHBoxLayout, QListWidget, QComboBox
 from PySide6.QtCore import Qt, QTimer
 import audio_player
 from pathlib import Path
@@ -86,6 +86,11 @@ def check(event):
       if audio_player.selected_song == -1:
             next_clicked()
 
+
+def device_clicked(index):
+      data = devices_ui.itemData(index)
+      audio_player.set_device_current(data)
+
 app = QApplication([])
 
 app.setStyleSheet((Path(__file__).parent / "style.qss").read_text())
@@ -144,7 +149,12 @@ volume_slide.setValue(50)
 volume_slide.valueChanged.connect(audio_player.set_volume)
 layout.addWidget(volume_slide)
 
-
+devices_ui = QComboBox()
+for number, name in audio_player.get_device():
+      devices_ui.addItem(name, number)
+devices_ui.setCurrentIndex(devices_ui.findData(audio_player.sd.default.device[1]))
+layout.addWidget(devices_ui)
+devices_ui.activated.connect(device_clicked)
 
 window.setAcceptDrops(True)
 window.dragEnterEvent = drag

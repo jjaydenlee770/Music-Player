@@ -63,3 +63,22 @@ def set_volume(value):
 
 def add_song(path):
        song_list.append(path)
+
+
+#audio switch area
+
+def get_device():
+       api = sd.query_devices(kind = "output")["hostapi"]
+       devices = []
+       for number, device in enumerate(sd.query_devices()):
+              if device["hostapi"] == api and device["max_output_channels"] > 0:
+                     devices.append((number, device["name"]))
+       return devices
+
+def set_device_current(number):
+       global stream  #current song
+       sd.default.device = number
+       if stream:
+              stream.close()
+              stream = sd.OutputStream(samplerate=fs, channels=data.shape[1], callback=callback)
+              stream.start()

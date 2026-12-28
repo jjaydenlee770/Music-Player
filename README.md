@@ -44,7 +44,8 @@ A drag-and-drop music player made with Python.
 
 ## Example on Windows OS
 
-<img width="507" height="333" alt="{8997B87B-03F1-4254-98FE-BA77F030834E}" src="https://github.com/user-attachments/assets/94c02141-70c4-475f-bd0a-0eae6619ac69" />
+<img width="667" height="494" alt="{4098F7C5-488A-4612-83D4-08DF381EE441}" src="https://github.com/user-attachments/assets/b81fbba4-39ae-4d05-969d-2911e589584e" />
+
 
 
 ## Example on Apple OS

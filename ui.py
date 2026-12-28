@@ -31,7 +31,7 @@ def album_cover():
       cover = QPixmap()
       if picture:
             cover.loadFromData(picture[0].data)
-            cover = cover.scaled(120, 120, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
+            cover = cover.scaled(200, 200, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
       return cover
             
 
@@ -91,6 +91,13 @@ def device_clicked(index):
       data = devices_ui.itemData(index)
       audio_player.set_device_current(data)
 
+def muted():
+      audio_player.set_volume(0)
+
+def unmute():
+      audio_player.set_volume(volume_slide.value())
+
+
 app = QApplication([])
 
 app.setStyleSheet((Path(__file__).parent / "style.qss").read_text())
@@ -105,11 +112,15 @@ song_panel.itemClicked.connect(song_clicked)
 layout = QVBoxLayout()
 main_row.addLayout(layout) #add the layout to the main widget
 
-top_row = QHBoxLayout()
+top_row = QVBoxLayout()
 cover_label = QLabel()
 cover_label.setPixmap(album_cover())
 song_label = QLabel(audio_name())
 song_label.setWordWrap(True)
+
+cover_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+song_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
 top_row.addWidget(cover_label)
 top_row.addWidget(song_label)
 layout.addLayout(top_row)
@@ -125,6 +136,10 @@ layout.addWidget(time_label)
 
 progress_bar = QSlider(Qt.Orientation.Horizontal)
 layout.addWidget(progress_bar)
+progress_bar.sliderMoved.connect(audio_player.seek)
+progress_bar.sliderPressed.connect(muted)
+progress_bar.sliderReleased.connect(unmute)
+
 
 timer = QTimer()
 timer.timeout.connect(update_time_stamp)

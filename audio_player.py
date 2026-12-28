@@ -82,3 +82,9 @@ def set_device_current(number):
               stream.close()
               stream = sd.OutputStream(samplerate=fs, channels=data.shape[1], callback=callback)
               stream.start()
+
+def seek(seconds):
+       global position
+       if stream:
+        position = int(seconds * fs)
+        
